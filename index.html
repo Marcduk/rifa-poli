@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎟️ Sorteo Solidario Politécnico - Participa y Gana</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Banner del Sorteo -->
+        <div class="banner">
+            <div class="banner-text">
+                <span class="banner-badge">¡PARTICIPA Y GANA!</span>
+                <h1>SORTEO SOLIDARIO</h1>
+                <p class="banner-slogan">"Un pequeño aporte, una gran ayuda"</p>
+            </div>
+            <div class="banner-price">
+                <div class="price-tag">
+                    <span class="price-label">COSTO:</span>
+                    <span class="price-amount">1.00 USD</span>
+                </div>
+            </div>
+        </div>
+
+      <!-- Premios -->
+        <div class="prizes-section">
+            <h2>🏆 PREMIOS</h2>
+            <div class="prizes-grid">
+                <div class="prize-card">
+                    <div class="prize-number">1</div>
+                    <div class="prize-image-container">
+                        <img src="images/olla.png" alt="Olla Arrocera">
+                    </div>
+                    <div class="prize-name">Olla Arrocera</div>
+                </div>
+                <div class="prize-card">
+                    <div class="prize-number">2</div>
+                    <div class="prize-image-container">
+                        <img src="images/licuadora.png" alt="Licuadora">
+                    </div>
+                    <div class="prize-name">Licuadora</div>
+                </div>
+                <div class="prize-card">
+                    <div class="prize-number">3</div>
+                    <div class="prize-image-container">
+                        <img src="images/hombre.png" alt="Perfume de hombre">
+                    </div>
+                    <div class="prize-name">Perfume de hombre</div>
+                </div>
+                <div class="prize-card">
+                    <div class="prize-number">4</div>
+                    <div class="prize-image-container">
+                        <img src="images/mujer.png" alt="Perfume de mujer">
+                    </div>
+                    <div class="prize-name">Perfume de mujer</div>
+                </div>
+                <div class="prize-card surprise">
+                    <div class="prize-number">5</div>
+                    <div class="prize-image-container">
+                        <img src="images/crema.png" alt="Crema corporal">
+                    </div>
+                    <div class="prize-name">Crema corporal</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info del Sorteo -->
+        <div class="event-info">
+            <div class="info-card">
+                <div class="info-icon">📅</div>
+                <div class="info-content">
+                    <strong>Fecha:</strong><br>
+                    Viernes, 31 Julio del 2026
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">⏰</div>
+                <div class="info-content">
+                    <strong>Hora:</strong><br>
+                    19:00 pm
+                </div>
+            </div>
+            <div class="info-card live">
+                <div class="info-icon">📺</div>
+                <div class="info-content">
+                    <strong>Transmisión:</strong><br>
+                    Facebook Live
+                </div>
+            </div>
+        </div>
+
+        <!-- Datos de Pago -->
+        <div class="payment-section">
+            <h2>💳 Datos de Pago</h2>
+            <div class="payment-details">
+                <p><strong>Costo por boleto:</strong> $1.00 USD</p>
+                <p><strong>Banco:</strong> Banco Bolivariano / Ahorros </p>
+                <p><strong>Cuenta:</strong> 1651101101 </p>
+				<p><strong>Cédula:</strong> 1716877301 </p>
+                <p><strong>Titular:</strong> Kleber Ango </p>
+                <!-- <p><strong>Concepto:</strong> Tu número de boleto</p> -->
+                <p class="payment-note">📱 Envía tu comprobante al WhatsApp: 098 135 4496 </p>
+            </div>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="stats">
+            <div class="stat">
+                <span id="total-tickets">500</span>
+                <label>Total Boletos</label>
+            </div>
+            <div class="stat sold">
+                <span id="sold-tickets">0</span>
+                <label>Vendidos</label>
+            </div>
+            <div class="stat available">
+                <span id="available-tickets">500</span>
+                <label>Disponibles</label>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item"><div class="color-box available-box"></div> Disponible</div>
+            <div class="legend-item"><div class="color-box sold-box"></div> Vendido</div>
+            <div class="legend-item"><div class="color-box selected-box"></div> Seleccionado</div>
+        </div>
+
+        <div id="ticket-grid" class="ticket-grid"></div>
+
+        <!-- Modal de Compra -->
+        <div id="purchase-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>🎫 Comprar Boleto #<span id="selected-number"></span></h2>
+                <form id="purchase-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo:</label>
+                        <input type="text" id="nombre" required placeholder="Tu nombre completo">
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono (WhatsApp):</label>
+                        <input type="tel" id="telefono" required placeholder="Ej: 099 843 0227">
+                    </div>
+                    <div class="payment-info-modal">
+                        <h3>💳 Datos de Transferencia:</h3>
+                        <p><strong>Monto:</strong> $1.00 USD</p>
+                        <p><strong>Banco:</strong> Bolivariano / Ahorros </p>
+                        <p><strong>Cuenta:</strong> 1651101101 </p>
+                        <p><strong>Titular:</strong> Kleber Ango </p>
+                        <p><strong>Concepto:</strong> Boleto #<span id="payment-number"></span></p>
+                        <p class="note">📱 Envía comprobante al WhatsApp: 098 135 4496</p>
+                    </div>
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="confirm-payment" required>
+                        <label for="confirm-payment">Confirmo que realizaré/ya realicé la transferencia de $1.00 USD</label>
+                    </div>
+                    <button type="submit" class="btn-buy">✅ Confirmar Compra</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal de Éxito -->
+        <div id="success-modal" class="modal">
+            <div class="modal-content success">
+                <div class="success-icon">🎉</div>
+                <h2>¡Compra Exitosa!</h2>
+                <p>Tu boleto #<span id="success-number"></span> ha sido reservado.</p>
+                <p><strong>Sorteo:</strong> Viernes, 31 de Julio, 19:00 pm</p>
+                <p>📺 Transmisión en Facebook Live</p>
+                <p>📱 No olvides enviar tu comprobante al WhatsApp</p>
+                <button onclick="closeSuccessModal()" class="btn-close">Cerrar</button>
+            </div>
+        </div>
+
+        <!-- Modal de Error -->
+        <div id="error-modal" class="modal">
+            <div class="modal-content error">
+                <div class="error-icon">❌</div>
+                <h2>Boleto No Disponible</h2>
+                <p>Lo sentimos, este boleto ya fue comprado por otra persona.</p>
+                <button onclick="closeErrorModal()" class="btn-close">Entendido</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>🎟️ Sorteo Solidario 2026 | "Un pequeño aporte, una gran ayuda"</p>
+            <p>📅 31 de Julio del 2026 | ⏰ 19:00 pm | 📺 Facebook Live</p>
+        </footer>
+    </div>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
